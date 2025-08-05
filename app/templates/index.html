@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced YouTube Video Creator</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .progress-bar {
+            transition: width 0.3s ease;
+        }
+        
+        .language-flag {
+            width: 24px;
+            height: 16px;
+            border-radius: 2px;
+            margin-right: 8px;
+        }
+        
+        .dark-mode {
+            background-color: #1a1a1a;
+            color: #ffffff;
+        }
+        
+        .dark-mode .bg-white {
+            background-color: #2d2d2d;
+        }
+        
+        .dark-mode .border-gray-200 {
+            border-color: #404040;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900">
+    <!-- Navigation -->
+    <nav class="bg-white dark:bg-gray-800 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <i class="fas fa-video text-2xl text-purple-600 mr-3"></i>
+                    <h1 class="text-xl font-bold text-gray-900 dark:text-white">Advanced Video Creator</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button id="darkModeToggle" class="p-2 rounded-lg bg-gray-100 dark:bg-gray-700">
+                        <i class="fas fa-moon dark:hidden"></i>
+                        <i class="fas fa-sun hidden dark:block text-yellow-400"></i>
+                    </button>
+                    <button id="settingsBtn" class="p-2 rounded-lg bg-gray-100 dark:bg-gray-700">
+                        <i class="fas fa-cog"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Hero Section -->
+        <div class="text-center mb-12">
+            <h2 class="text-4xl font-bold text-gray-900 dark:text-white mb-4">
+                Create Professional Videos with AI
+            </h2>
+            <p class="text-xl text-gray-600 dark:text-gray-300">
+                Powered by Google AI Studio • Multi-language Support • Advanced Features
+            </p>
+        </div>
+
+        <!-- Content Creation Form -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Main Form -->
+            <div class="lg:col-span-2">
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6">
+                    <h3 class="text-2xl font-semibold text-gray-900 dark:text-white mb-6">
+                        <i class="fas fa-magic mr-2 text-purple-600"></i>
+                        Create New Video
+                    </h3>
+                    
+                    <form id="contentForm" class="space-y-6">
+                        <!-- Topic Input -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                Video Topic
+                            </label>
+                            <input type="text" id="topic" name="topic" required
+                                   class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent dark:bg-gray-700 dark:text-white"
+                                   placeholder="Enter your video topic...">
+                        </div>
+
+                        <!-- Language Selection -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                Language
+                            </label>
+                            <select id="language" name="language" required
+                                    class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent dark:bg-gray-700 dark:text-white">
+                                <option value="">Select Language</option>
+                            </select>
+                        </div>
+
+                        <!-- Duration and Style -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                    Duration (seconds)
+                                </label>
+                                <input type="number" id="duration" name="duration" min="15" max="600" value="60"
+                                       class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent dark:bg-gray-700 dark:text-white">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                    Style
+                                </label>
+                                <select id="style" name="style"
+                                        class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent dark:bg-gray-700 dark:text-white">
+                                    <option value="informative">Informative</option>
+                                    <option value="entertaining">Entertaining</option>
+                                    <option value="educational">Educational</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Platform and Model -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                    Platform
+                                </label>
+                                <select id="platform" name="platform"
+                                        class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent dark:bg-gray-700 dark:text-white">
+                                    <option value="youtube_shorts">YouTube Shorts</option>
+                                    <option value="youtube_standard">YouTube Standard</option>
+                                    <option value="instagram">Instagram</option>
+                                    <option value="tiktok">TikTok</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                    AI Model
+                                </label>
+                                <select id="model" name="model"
+                                        class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent dark:bg-gray-700 dark:text-white">
+                                    <option value="gemini-2.5-pro">Gemini 2.5 Pro</option>
+                                    <option value="gemini-2.5-flash">Gemini 2.5 Flash</option>
+                                    <option value="gemini-2.5-pro-deep-think">Gemini 2.5 Pro Deep Think</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Options -->
+                        <div class="flex items-center space-x-6">
+                            <label class="flex items-center">
+                                <input type="checkbox" id="include_captions" name="include_captions" checked
+                                       class="rounded border-gray-300 text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-sm text-gray-700 dark:text-gray-300">Include Captions</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" id="include_background_music" name="include_background_music" checked
+                                       class="rounded border-gray-300 text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-sm text-gray-700 dark:text-gray-300">Background Music</span>
+                            </label>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" id="createBtn"
+                                class="w-full bg-gradient-to-r from-purple-600 to-blue-600 text-white font-semibold py-3 px-6 rounded-lg hover:from-purple-700 hover:to-blue-700 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 transition-all duration-200">
+                            <i class="fas fa-play mr-2"></i>
+                            Create Video
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="space-y-6">
+                <!-- Voice Settings -->
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6">
+                    <h4 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">
+                        <i class="fas fa-microphone mr-2 text-blue-600"></i>
+                        Voice Settings
+                    </h4>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                Voice Style
+                            </label>
+                            <select id="voiceStyle" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-700 dark:text-white">
+                                <option value="natural">Natural</option>
+                                <option value="expressive">Expressive</option>
+                                <option value="calm">Calm</option>
+                                <option value="energetic">Energetic</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                Emotion
+                            </label>
+                            <select id="emotion" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-700 dark:text-white">
+                                <option value="informative">Informative</option>
+                                <option value="happy">Happy</option>
+                                <option value="serious">Serious</option>
+                                <option value="excited">Excited</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                Speed
+                            </label>
+                            <input type="range" id="speed" min="0.5" max="2.0" step="0.1" value="1.0"
+                                   class="w-full">
+                            <span id="speedValue" class="text-sm text-gray-600 dark:text-gray-400">1.0x</span>
+                        </div>
+                        
+                        <button id="testVoiceBtn" class="w-full bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700">
+                            <i class="fas fa-play mr-2"></i>
+                            Test Voice
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Recent Projects -->
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6">
+                    <h4 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">
+                        <i class="fas fa-history mr-2 text-green-600"></i>
+                        Recent Projects
+                    </h4>
+                    
+                    <div id="recentProjects" class="space-y-3">
+                        <!-- Projects will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Progress Section -->
+        <div id="progressSection" class="hidden mt-8">
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6">
+                <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">
+                    <i class="fas fa-cogs mr-2 text-orange-600"></i>
+                    Creating Your Video
+                </h3>
+                
+                <div class="space-y-4">
+                    <div>
+                        <div class="flex justify-between text-sm text-gray-600 dark:text-gray-400 mb-2">
+                            <span id="progressText">Initializing...</span>
+                            <span id="progressPercent">0%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-3">
+                            <div id="progressBar" class="progress-bar bg-gradient-to-r from-purple-600 to-blue-600 h-3 rounded-full" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    
+                    <div id="currentStep" class="text-sm text-gray-600 dark:text-gray-400">
+                        <!-- Current step will be shown here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white dark:bg-gray-800 rounded-lg p-6 w-full max-w-md mx-4">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-semibold text-gray-900 dark:text-white">Settings</h3>
+                <button id="closeSettings" class="text-gray-400 hover:text-gray-600">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                        Default AI Model
+                    </label>
+                    <select id="defaultModel" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-700 dark:text-white">
+                        <option value="gemini-2.5-pro">Gemini 2.5 Pro</option>
+                        <option value="gemini-2.5-flash">Gemini 2.5 Flash</option>
+                        <option value="gemini-2.5-pro-deep-think">Gemini 2.5 Pro Deep Think</option>
+                    </select>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                        Rate Limit (calls/minute)
+                    </label>
+                    <input type="number" id="rateLimit" min="10" max="100" value="60"
+                           class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-700 dark:text-white">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                        Temperature
+                    </label>
+                    <input type="range" id="temperature" min="0.0" max="1.0" step="0.1" value="0.7"
+                           class="w-full">
+                    <span id="temperatureValue" class="text-sm text-gray-600 dark:text-gray-400">0.7</span>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <label class="flex items-center">
+                        <input type="checkbox" id="deepThink" class="rounded border-gray-300 text-purple-600 focus:ring-purple-500">
+                        <span class="ml-2 text-sm text-gray-700 dark:text-gray-300">Enable Deep Think</span>
+                    </label>
+                    <label class="flex items-center">
+                        <input type="checkbox" id="costOptimization" checked class="rounded border-gray-300 text-purple-600 focus:ring-purple-500">
+                        <span class="ml-2 text-sm text-gray-700 dark:text-gray-300">Cost Optimization</span>
+                    </label>
+                </div>
+            </div>
+            
+            <div class="flex justify-end space-x-3 mt-6">
+                <button id="saveSettings" class="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700">
+                    Save Settings
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Global variables
+        let currentProjectId = null;
+        let progressInterval = null;
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            loadLanguages();
+            loadModels();
+            loadRecentProjects();
+            loadSettings();
+            
+            // Event listeners
+            document.getElementById('contentForm').addEventListener('submit', createContent);
+            document.getElementById('testVoiceBtn').addEventListener('click', testVoice);
+            document.getElementById('settingsBtn').addEventListener('click', showSettings);
+            document.getElementById('closeSettings').addEventListener('click', hideSettings);
+            document.getElementById('saveSettings').addEventListener('click', saveSettings);
+            document.getElementById('darkModeToggle').addEventListener('click', toggleDarkMode);
+            
+            // Range inputs
+            document.getElementById('speed').addEventListener('input', function() {
+                document.getElementById('speedValue').textContent = this.value + 'x';
+            });
+            
+            document.getElementById('temperature').addEventListener('input', function() {
+                document.getElementById('temperatureValue').textContent = this.value;
+            });
+        });
+
+        // Load languages from API
+        async function loadLanguages() {
+            try {
+                const response = await fetch('/api/languages');
+                const data = await response.json();
+                
+                const select = document.getElementById('language');
+                data.languages.forEach(lang => {
+                    const option = document.createElement('option');
+                    option.value = lang.value;
+                    option.textContent = lang.value;
+                    select.appendChild(option);
+                });
+            } catch (error) {
+                console.error('Error loading languages:', error);
+            }
+        }
+
+        // Load models from API
+        async function loadModels() {
+            try {
+                const response = await fetch('/api/models');
+                const data = await response.json();
+                
+                const select = document.getElementById('model');
+                data.models.forEach(model => {
+                    const option = document.createElement('option');
+                    option.value = model.value;
+                    option.textContent = model.name;
+                    select.appendChild(option);
+                });
+            } catch (error) {
+                console.error('Error loading models:', error);
+            }
+        }
+
+        // Create content
+        async function createContent(event) {
+            event.preventDefault();
+            
+            const formData = new FormData(event.target);
+            const data = {
+                topic: formData.get('topic'),
+                language: formData.get('language'),
+                duration: parseInt(formData.get('duration')),
+                style: formData.get('style'),
+                platform: formData.get('platform'),
+                model: formData.get('model'),
+                include_captions: formData.get('include_captions') === 'on',
+                include_background_music: formData.get('include_background_music') === 'on'
+            };
+            
+            try {
+                const response = await fetch('/api/create-content', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok) {
+                    currentProjectId = result.project_id;
+                    showProgress();
+                    startProgressTracking();
+                    document.getElementById('createBtn').disabled = true;
+                    document.getElementById('createBtn').textContent = 'Creating...';
+                } else {
+                    alert('Error: ' + result.detail);
+                }
+            } catch (error) {
+                console.error('Error creating content:', error);
+                alert('Error creating content. Please try again.');
+            }
+        }
+
+        // Show progress section
+        function showProgress() {
+            document.getElementById('progressSection').classList.remove('hidden');
+            document.getElementById('progressSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Start progress tracking
+        function startProgressTracking() {
+            progressInterval = setInterval(async () => {
+                if (!currentProjectId) return;
+                
+                try {
+                    const response = await fetch(`/api/project/${currentProjectId}`);
+                    const data = await response.json();
+                    
+                    updateProgress(data);
+                    
+                    if (data.status === 'completed' || data.status === 'error') {
+                        clearInterval(progressInterval);
+                        handleProjectCompletion(data);
+                    }
+                } catch (error) {
+                    console.error('Error tracking progress:', error);
+                }
+            }, 2000);
+        }
+
+        // Update progress display
+        function updateProgress(data) {
+            const progressBar = document.getElementById('progressBar');
+            const progressPercent = document.getElementById('progressPercent');
+            const progressText = document.getElementById('progressText');
+            const currentStep = document.getElementById('currentStep');
+            
+            progressBar.style.width = data.progress + '%';
+            progressPercent.textContent = Math.round(data.progress) + '%';
+            progressText.textContent = data.current_message || 'Processing...';
+            currentStep.textContent = `Step ${data.current_step} of ${data.total_steps || 8}`;
+        }
+
+        // Handle project completion
+        function handleProjectCompletion(data) {
+            const createBtn = document.getElementById('createBtn');
+            createBtn.disabled = false;
+            createBtn.innerHTML = '<i class="fas fa-play mr-2"></i>Create Video';
+            
+            if (data.status === 'completed') {
+                alert('Video created successfully!');
+                loadRecentProjects();
+            } else {
+                alert('Error creating video: ' + data.error);
+            }
+        }
+
+        // Test voice
+        async function testVoice() {
+            const text = document.getElementById('topic').value || 'Hello, this is a test of the voice synthesis system.';
+            const settings = {
+                voice_style: document.getElementById('voiceStyle').value,
+                emotion: document.getElementById('emotion').value,
+                speed: parseFloat(document.getElementById('speed').value),
+                pitch: 0.0
+            };
+            
+            try {
+                const formData = new FormData();
+                formData.append('text', text);
+                Object.keys(settings).forEach(key => {
+                    formData.append(key, settings[key]);
+                });
+                
+                const response = await fetch('/api/voice-test', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok) {
+                    // Play the audio
+                    const audio = new Audio(result.audio_path);
+                    audio.play();
+                } else {
+                    alert('Error testing voice: ' + result.detail);
+                }
+            } catch (error) {
+                console.error('Error testing voice:', error);
+                alert('Error testing voice. Please try again.');
+            }
+        }
+
+        // Load recent projects
+        async function loadRecentProjects() {
+            try {
+                const response = await fetch('/api/projects');
+                const data = await response.json();
+                
+                const container = document.getElementById('recentProjects');
+                container.innerHTML = '';
+                
+                data.projects.slice(0, 5).forEach(project => {
+                    const projectDiv = document.createElement('div');
+                    projectDiv.className = 'p-3 border border-gray-200 dark:border-gray-600 rounded-lg';
+                    projectDiv.innerHTML = `
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <p class="text-sm font-medium text-gray-900 dark:text-white">${project.topic}</p>
+                                <p class="text-xs text-gray-500 dark:text-gray-400">${project.language}</p>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-xs px-2 py-1 rounded-full ${getStatusColor(project.status)}">${project.status}</span>
+                                <p class="text-xs text-gray-500 dark:text-gray-400">${formatDate(project.created_at)}</p>
+                            </div>
+                        </div>
+                    `;
+                    container.appendChild(projectDiv);
+                });
+            } catch (error) {
+                console.error('Error loading projects:', error);
+            }
+        }
+
+        // Get status color
+        function getStatusColor(status) {
+            switch (status) {
+                case 'completed': return 'bg-green-100 text-green-800';
+                case 'processing': return 'bg-blue-100 text-blue-800';
+                case 'error': return 'bg-red-100 text-red-800';
+                default: return 'bg-gray-100 text-gray-800';
+            }
+        }
+
+        // Format date
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString();
+        }
+
+        // Settings functions
+        function showSettings() {
+            document.getElementById('settingsModal').classList.remove('hidden');
+        }
+
+        function hideSettings() {
+            document.getElementById('settingsModal').classList.add('hidden');
+        }
+
+        async function loadSettings() {
+            try {
+                const response = await fetch('/api/config');
+                const data = await response.json();
+                
+                document.getElementById('defaultModel').value = data.google_ai_config.default_model;
+                document.getElementById('rateLimit').value = data.google_ai_config.rate_limit;
+                document.getElementById('temperature').value = data.google_ai_config.temperature;
+                document.getElementById('temperatureValue').textContent = data.google_ai_config.temperature;
+                document.getElementById('deepThink').checked = data.google_ai_config.deep_think_enabled;
+                document.getElementById('costOptimization').checked = data.google_ai_config.cost_optimization;
+            } catch (error) {
+                console.error('Error loading settings:', error);
+            }
+        }
+
+        async function saveSettings() {
+            const config = {
+                default_model: document.getElementById('defaultModel').value,
+                rate_limit: parseInt(document.getElementById('rateLimit').value),
+                temperature: parseFloat(document.getElementById('temperature').value),
+                deep_think_enabled: document.getElementById('deepThink').checked,
+                cost_optimization: document.getElementById('costOptimization').checked
+            };
+            
+            try {
+                const response = await fetch('/api/config', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(config)
+                });
+                
+                if (response.ok) {
+                    alert('Settings saved successfully!');
+                    hideSettings();
+                } else {
+                    alert('Error saving settings');
+                }
+            } catch (error) {
+                console.error('Error saving settings:', error);
+                alert('Error saving settings');
+            }
+        }
+
+        // Dark mode toggle
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark');
+            const isDark = document.body.classList.contains('dark');
+            localStorage.setItem('darkMode', isDark);
+        }
+
+        // Load dark mode preference
+        if (localStorage.getItem('darkMode') === 'true') {
+            document.body.classList.add('dark');
+        }
+    </script>
+</body>
+</html>

@@ -1,7 +1,8 @@
 ffmpeg
 python-dotenv
 gradio==3.38.0
-openai
+requests>=2.31.0
+google-generativeai>=0.3.0
 tiktoken
 tinydb
 tinymongo
@@ -17,3 +18,33 @@ moviepy==1.0.3
 progress
 questionary
 edge-tts
+# New dependencies for enhanced features
+google-cloud-aiplatform>=1.38.0
+google-cloud-texttospeech>=2.16.0
+google-cloud-videointelligence>=2.8.0
+google-cloud-storage>=2.10.0
+google-api-python-client>=2.100.0
+google-auth>=2.23.0
+google-auth-oauthlib>=1.1.0
+google-auth-httplib2>=0.1.1
+# Web framework for modern UI
+fastapi>=0.104.0
+uvicorn>=0.24.0
+# Database for project management
+sqlalchemy>=2.0.0
+alembic>=1.12.0
+# Image and video processing
+opencv-python>=4.8.0
+Pillow>=10.0.0
+# Audio processing
+librosa>=0.10.0
+soundfile>=0.12.0
+# Utilities
+python-multipart>=0.0.6
+jinja2>=3.1.0
+aiofiles>=23.2.0
+# Analytics and monitoring
+prometheus-client>=0.17.0
+# Testing
+pytest>=7.4.0
+pytest-asyncio>=0.21.0
