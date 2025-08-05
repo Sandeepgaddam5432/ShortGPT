@@ -1,0 +1,82 @@
+version: '3.8'
+
+services:
+  advanced-video-creator:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: advanced-video-creator
+    ports:
+      - "8000:8000"
+    environment:
+      - GOOGLE_AI_API_KEY=${GOOGLE_AI_API_KEY}
+      - PYTHONPATH=/app
+      - LOG_LEVEL=INFO
+    volumes:
+      - ./videos:/app/videos
+      - ./temp:/app/temp
+      - ./.database:/app/.database
+      - ./.logs:/app/.logs
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - video-creator-network
+
+  # Optional: Redis for caching and session management
+  redis:
+    image: redis:7-alpine
+    container_name: video-creator-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+    networks:
+      - video-creator-network
+
+  # Optional: PostgreSQL for persistent data storage
+  postgres:
+    image: postgres:15-alpine
+    container_name: video-creator-db
+    environment:
+      - POSTGRES_DB=video_creator
+      - POSTGRES_USER=video_creator_user
+      - POSTGRES_PASSWORD=${DB_PASSWORD:-video_creator_password}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    restart: unless-stopped
+    networks:
+      - video-creator-network
+
+  # Optional: Nginx for reverse proxy and load balancing
+  nginx:
+    image: nginx:alpine
+    container_name: video-creator-nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./ssl:/etc/nginx/ssl:ro
+    depends_on:
+      - advanced-video-creator
+    restart: unless-stopped
+    networks:
+      - video-creator-network
+
+volumes:
+  redis_data:
+    driver: local
+  postgres_data:
+    driver: local
+
+networks:
+  video-creator-network:
+    driver: bridge

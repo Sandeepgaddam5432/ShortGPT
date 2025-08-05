@@ -2,6 +2,7 @@
 from enum import Enum
 
 class Language(Enum):
+    # Major International Languages
     ENGLISH = "English"
     SPANISH = "Spanish"
     FRENCH = "French"
@@ -10,11 +11,52 @@ class Language(Enum):
     POLISH = "Polish"
     ITALIAN = "Italian"
     PORTUGUESE = "Portuguese"
+    RUSSIAN = "Russian"
+    CHINESE = "Chinese"
+    JAPANESE = "Japanese"
+    KOREAN = "Korean"
+    
+    # Indian Languages (Primary Focus)
+    HINDI = "Hindi"
+    BENGALI = "Bengali"
+    TELUGU = "Telugu"
+    TAMIL = "Tamil"
+    KANNADA = "Kannada"
+    MALAYALAM = "Malayalam"
+    GUJARATI = "Gujarati"
+    MARATHI = "Marathi"
+    PUNJABI = "Punjabi"
+    URDU = "Urdu"
+    ORIYA = "Oriya"
+    ASSAMESE = "Assamese"
+    KASHMIRI = "Kashmiri"
+    SINDHI = "Sindhi"
+    NEPALI = "Nepali"
+    SANSKRIT = "Sanskrit"
+    
+    # Mixed Language Codes (for code-switching)
+    HINGLISH = "Hinglish"  # Hindi + English
+    TENGALISH = "Tengalish"  # Telugu + English
+    TAMILISH = "Tamilish"  # Tamil + English
+    KANNADISH = "Kannadish"  # Kannada + English
+    MALAYALAMISH = "Malayalamish"  # Malayalam + English
+    
+    # Other Asian Languages
+    THAI = "Thai"
+    VIETNAMESE = "Vietnamese"
+    INDONESIAN = "Indonesian"
+    MALAY = "Malay"
+    FILIPINO = "Filipino"
+    BURMESE = "Burmese"
+    LAO = "Lao"
+    KHMER = "Khmer"
+    MONGOLIAN = "Mongolian"
+    
+    # European Languages
     AFRIKAANS = "Afrikaans"
     AMHARIC = "Amharic"
     AZERBAIJANI = "Azerbaijani"
     BULGARIAN = "Bulgarian"
-    BENGALI = "Bengali"
     BOSNIAN = "Bosnian"
     CATALAN = "Catalan"
     CZECH = "Czech"
@@ -24,40 +66,25 @@ class Language(Enum):
     ESTONIAN = "Estonian"
     PERSIAN = "Persian"
     FINNISH = "Finnish"
-    FILIPINO = "Filipino"
     GALICIAN = "Galician"
-    GUJARATI = "Gujarati"
     HEBREW = "Hebrew"
-    HINDI = "Hindi"
     CROATIAN = "Croatian"
     HUNGARIAN = "Hungarian"
-    INDONESIAN = "Indonesian"
     ICELANDIC = "Icelandic"
-    JAPANESE = "Japanese"
     JAVANESE = "Javanese"
     GEORGIAN = "Georgian"
     KAZAKH = "Kazakh"
-    KHMER = "Khmer"
-    KANNADA = "Kannada"
-    KOREAN = "Korean"
-    LAO = "Lao"
     LITHUANIAN = "Lithuanian"
     LATVIAN = "Latvian"
     MACEDONIAN = "Macedonian"
-    MALAYALAM = "Malayalam"
-    MONGOLIAN = "Mongolian"
-    MARATHI = "Marathi"
-    MALAY = "Malay"
     MALTESE = "Maltese"
     MYANMAR = "Myanmar"
     NORWEGIAN = "Norwegian"
-    NEPALI = "Nepali"
     DUTCH = "Dutch"
     NORWEGIAN_BOKMAL = "Norwegian Bokmål"
     NORWEGIAN_NYNORSK = "Norwegian Nynorsk"
     PASHTO = "Pashto"
     ROMANIAN = "Romanian"
-    RUSSIAN = "Russian"
     SINHALA = "Sinhala"
     SLOVAK = "Slovak"
     SLOVENIAN = "Slovenian"
@@ -67,15 +94,9 @@ class Language(Enum):
     SUNDANESE = "Sundanese"
     SWEDISH = "Swedish"
     SWAHILI = "Swahili"
-    TAMIL = "Tamil"
-    TELUGU = "Telugu"
-    THAI = "Thai"
     TURKISH = "Turkish"
     UKRAINIAN = "Ukrainian"
-    URDU = "Urdu"
     UZBEK = "Uzbek"
-    VIETNAMESE = "Vietnamese"
-    CHINESE = "Chinese"
     ZULU = "Zulu"
 
 ELEVEN_SUPPORTED_LANGUAGES=[Language.ENGLISH,
@@ -88,6 +109,7 @@ ELEVEN_SUPPORTED_LANGUAGES=[Language.ENGLISH,
     Language.PORTUGUESE]
 
 LANGUAGE_ACRONYM_MAPPING={
+    # Major International Languages
     Language.ENGLISH : "en",
     Language.SPANISH : "es",
     Language.FRENCH : "fr",
@@ -96,11 +118,52 @@ LANGUAGE_ACRONYM_MAPPING={
     Language.POLISH : "pl",
     Language.ITALIAN : "it",
     Language.PORTUGUESE : "pt",
+    Language.RUSSIAN : "ru",
+    Language.CHINESE : "zh",
+    Language.JAPANESE : "ja",
+    Language.KOREAN : "ko",
+    
+    # Indian Languages (Primary Focus)
+    Language.HINDI : "hi",
+    Language.BENGALI : "bn",
+    Language.TELUGU : "te",
+    Language.TAMIL : "ta",
+    Language.KANNADA : "kn",
+    Language.MALAYALAM : "ml",
+    Language.GUJARATI : "gu",
+    Language.MARATHI : "mr",
+    Language.PUNJABI : "pa",
+    Language.URDU : "ur",
+    Language.ORIYA : "or",
+    Language.ASSAMESE : "as",
+    Language.KASHMIRI : "ks",
+    Language.SINDHI : "sd",
+    Language.NEPALI : "ne",
+    Language.SANSKRIT : "sa",
+    
+    # Mixed Language Codes
+    Language.HINGLISH : "hi-en",
+    Language.TENGALISH : "te-en",
+    Language.TAMILISH : "ta-en",
+    Language.KANNADISH : "kn-en",
+    Language.MALAYALAMISH : "ml-en",
+    
+    # Other Asian Languages
+    Language.THAI : "th",
+    Language.VIETNAMESE : "vi",
+    Language.INDONESIAN : "id",
+    Language.MALAY : "ms",
+    Language.FILIPINO : "fil",
+    Language.BURMESE : "my",
+    Language.LAO : "lo",
+    Language.KHMER : "km",
+    Language.MONGOLIAN : "mn",
+    
+    # European Languages
     Language.AFRIKAANS : "af",
     Language.AMHARIC : "am",
     Language.AZERBAIJANI : "az",
     Language.BULGARIAN : "bg",
-    Language.BENGALI : "bn",
     Language.BOSNIAN : "bs",
     Language.CATALAN : "ca",
     Language.CZECH : "cs",
@@ -110,40 +173,25 @@ LANGUAGE_ACRONYM_MAPPING={
     Language.ESTONIAN : "et",
     Language.PERSIAN : "fa",
     Language.FINNISH : "fi",
-    Language.FILIPINO : "fil",
     Language.GALICIAN : "gl",
-    Language.GUJARATI : "gu",
     Language.HEBREW : "he",
-    Language.HINDI : "hi",
     Language.CROATIAN : "hr",
     Language.HUNGARIAN : "hu",
-    Language.INDONESIAN : "id",
     Language.ICELANDIC : "is",
-    Language.JAPANESE : "ja",
     Language.JAVANESE : "jv",
     Language.GEORGIAN : "ka",
     Language.KAZAKH : "kk",
-    Language.KHMER : "km",
-    Language.KANNADA : "kn",
-    Language.KOREAN : "ko",
-    Language.LAO : "lo",
     Language.LITHUANIAN : "lt",
     Language.LATVIAN : "lv",
     Language.MACEDONIAN : "mk",
-    Language.MALAYALAM : "ml",
-    Language.MONGOLIAN : "mn",
-    Language.MARATHI : "mr",
-    Language.MALAY : "ms",
     Language.MALTESE : "mt",
     Language.MYANMAR : "my",
     Language.NORWEGIAN : "no",
-    Language.NEPALI : "ne",
     Language.DUTCH : "nl",
     Language.NORWEGIAN_BOKMAL : "nb",
     Language.NORWEGIAN_NYNORSK : "nn",
     Language.PASHTO : "ps",
     Language.ROMANIAN : "ro",
-    Language.RUSSIAN : "ru",
     Language.SINHALA : "si",
     Language.SLOVAK : "sk",
     Language.SLOVENIAN : "sl",
@@ -153,15 +201,9 @@ LANGUAGE_ACRONYM_MAPPING={
     Language.SUNDANESE : "su",
     Language.SWEDISH : "sv",
     Language.SWAHILI : "sw",
-    Language.TAMIL : "ta",
-    Language.TELUGU : "te",
-    Language.THAI : "th",
     Language.TURKISH : "tr",
     Language.UKRAINIAN : "uk",
-    Language.URDU : "ur",
     Language.UZBEK : "uz",
-    Language.VIETNAMESE : "vi",
-    Language.CHINESE : "zh",
     Language.ZULU : "zu",
 }
 ACRONYM_LANGUAGE_MAPPING = {v: k for k, v in LANGUAGE_ACRONYM_MAPPING.items()}
